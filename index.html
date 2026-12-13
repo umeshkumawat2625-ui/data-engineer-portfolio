@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umesh Kumawat | Data Engineer</title>
+<meta name="description" content="Portfolio of Umesh Kumawat, data engineer working with Kafka, Spark, Airflow, dbt and Delta Lake. Projects, experience, skills and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one calm column. Hero carries a live pipeline strip; projects read like data-flow spec sheets. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --fg: #0F1A2B;
+  --muted: #566277;
+  --line: #D8DEE8;
+  --accent: #C2410C;
+  --accent-soft: #FDEBDD;
+  --node: #E6ECF5;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1220; --surface: #131C2E; --fg: #E7ECF4; --muted: #9AA7BC;
+    --line: #26334C; --accent: #FF8A4C; --accent-soft: #3A2316; --node: #1B2740;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220; --surface: #131C2E; --fg: #E7ECF4; --muted: #9AA7BC;
+  --line: #26334C; --accent: #FF8A4C; --accent-soft: #3A2316; --node: #1B2740;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 16px/1.65 var(--font-body);
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.12; margin: 0; letter-spacing: -0.01em; }
+.label { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; padding-block: 22px; }
+.brand { font: 700 18px/1 var(--font-display); text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; font: 500 13px/1 var(--font-mono); }
+.top nav a { text-decoration: none; color: var(--muted); padding-block: 6px; }
+.top nav a:hover { color: var(--accent); }
+
+/* hero */
+.hero { padding-block: 40px 56px; display: grid; gap: 36px; }
+.status { display: inline-flex; align-items: center; gap: 10px; font: 500 13px/1.3 var(--font-mono); color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: ping 2.4s infinite; flex: none; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 80%,100% { box-shadow: 0 0 0 10px transparent; } }
+.hero h1 { font-size: clamp(2.3rem, 6.4vw, 4.4rem); font-weight: 700; margin-top: 20px; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 62ch; margin: 22px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; font: 600 14px/1 var(--font-body); text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { color: #fff; filter: brightness(1.08); }
+:root[data-theme="dark"] .btn.primary, :root:not([data-theme="light"]) .btn.primary { color: #1A0D04; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .btn.primary { color: #fff; } }
+
+/* live pipeline strip */
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.flow-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; list-style: none; padding: 0; margin: 0; }
+.stage { position: relative; text-align: center; padding: 0 6px; min-width: 0; }
+.stage::after { content: ""; position: absolute; top: 22px; left: calc(50% + 28px); right: calc(-50% + 28px); height: 2px; background: var(--line); }
+.stage:last-child::after { display: none; }
+.node { width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 10px; background: var(--node); border: 1px solid var(--line); display: grid; place-items: center; font: 500 12px/1 var(--font-mono); color: var(--fg); animation: lit 7.5s infinite; animation-delay: calc(var(--i) * 1.5s); }
+@keyframes lit { 0%, 16%, 100% { background: var(--node); border-color: var(--line); } 4%, 12% { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); } }
+.stage b { display: block; font: 500 13px/1.3 var(--font-body); overflow-wrap: anywhere; }
+.stage small { display: block; font: 400 11.5px/1.3 var(--font-mono); color: var(--muted); margin-top: 3px; overflow-wrap: anywhere; }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+
+/* experience */
+.role { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px 40px; }
+.role .when { font: 400 13px/1.6 var(--font-mono); color: var(--muted); }
+.role h3 { font-size: 1.3rem; }
+.role .org { color: var(--muted); margin-top: 4px; }
+ul.tight { margin: 16px 0 0; padding-left: 1.1em; display: grid; gap: 10px; }
+ul.tight li::marker { color: var(--accent); }
+
+/* projects */
+.projects { display: grid; gap: 24px; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 22px; }
+.proj-top { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: flex-start; }
+.proj h3 { font-size: 1.45rem; max-width: 26ch; }
+.proj .kind { margin-bottom: 10px; display: block; }
+.gh { font: 500 13px/1 var(--font-mono); text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; white-space: nowrap; }
+.gh:hover { border-color: var(--accent); color: var(--accent); }
+.path { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; font: 500 12.5px/1 var(--font-mono); }
+.path span.n { background: var(--node); border: 1px solid var(--line); padding: 8px 10px; border-radius: 6px; }
+.path span.a { color: var(--accent); }
+.metrics { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.metric b { font: 700 1.5rem/1 var(--font-display); color: var(--accent); display: block; }
+.metric span { font: 400 12px/1.3 var(--font-mono); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.chips li { font: 400 12px/1 var(--font-mono); padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 40px; }
+.skills h3 { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skills li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; font-size: 14px; }
+
+/* education + contact */
+.edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 48px; }
+.edu h3 { font-size: 1.15rem; }
+.edu p { margin: 6px 0 0; color: var(--muted); }
+.contact { text-align: left; }
+.contact h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); max-width: 18ch; }
+.contact .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.mail code { font: 500 1rem/1.4 var(--font-mono); background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; border-radius: 8px; overflow-wrap: anywhere; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font: 400 12.5px/1.5 var(--font-mono); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+
+@media (max-width: 760px) {
+  .role { grid-template-columns: 1fr; }
+  .proj { padding: 20px; }
+  .stages { grid-template-columns: 1fr; gap: 14px; }
+  .stage { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; text-align: left; align-items: center; padding: 0; }
+  .stage::after { display: none; }
+  .node { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .dot, .node { animation: none; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top">Umesh Kumawat</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="status"><span class="dot" aria-hidden="true"></span>Data Engineering Intern, Hyderabad. Open to full-time roles.</div>
+        <h1>I build pipelines that turn raw data into <em>numbers people trust.</em></h1>
+        <p class="lead">Data engineer working with SQL, Python, PySpark, Kafka, Airflow, dbt and Delta Lake on Azure and AWS. I care about the unglamorous parts: schema checks, deduplication, idempotent reruns and tests that fail loudly before a bad row reaches a dashboard.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn" href="https://github.com/umeshkumawat2625-ui" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/umeshdaya2625" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="flow" aria-label="Example pipeline from my UPI fraud detection project">
+        <div class="flow-head">
+          <span class="label">Pipeline I built: UPI fraud detection</span>
+          <span class="label">3 partitions · 30 s watermark</span>
+        </div>
+        <ol class="stages">
+          <li class="stage" style="--i:0"><div class="node">01</div><div><b>Kafka</b><small>keyed by user_id</small></div></li>
+          <li class="stage" style="--i:1"><div class="node">02</div><div><b>Spark Streaming</b><small>5 fraud rules</small></div></li>
+          <li class="stage" style="--i:2"><div class="node">03</div><div><b>Delta Lake</b><small>bronze history</small></div></li>
+          <li class="stage" style="--i:3"><div class="node">04</div><div><b>PostgreSQL</b><small>serving layer</small></div></li>
+          <li class="stage" style="--i:4"><div class="node">05</div><div><b>Grafana</b><small>live dashboard</small></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <section id="experience">
+      <div class="sec-head"><h2>Experience</h2><span class="label">Where I work</span></div>
+      <div class="role">
+        <div class="when">June 2026 to present<br>Hyderabad, Telangana</div>
+        <div>
+          <h3>Data Engineering Intern</h3>
+          <div class="org">Nabhovid Software Solutions</div>
+          <ul class="tight">
+            <li>Assisted in designing and maintaining end-to-end ETL pipelines in Python, SQL and PySpark, turning raw datasets into structured analytical tables.</li>
+            <li>Added data cleaning, deduplication and schema validation checks, which improved downstream data accuracy and pipeline reliability.</li>
+            <li>Improved storage and query performance by partitioning datasets and using columnar formats (Parquet and Delta Lake).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>Projects</h2><span class="label">Three pipelines, end to end</span></div>
+      <div class="projects">
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <span class="label kind">Streaming</span>
+              <h3>Real-Time UPI Fraud Detection Pipeline</h3>
+            </div>
+            <a class="gh" href="https://github.com/umeshkumawat2625-ui/UPI-Fraud-Detection-pipeline-project" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+          <div class="path" aria-label="Data flow">
+            <span class="n">UPI feed (simulated)</span><span class="a">→</span><span class="n">Kafka</span><span class="a">→</span><span class="n">Spark Structured Streaming</span><span class="a">→</span><span class="n">Delta bronze</span><span class="a">→</span><span class="n">PostgreSQL</span><span class="a">→</span><span class="n">Grafana</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>5</b><span>fraud detectors</span></div>
+            <div class="metric"><b>3</b><span>Kafka partitions</span></div>
+            <div class="metric"><b>1 min</b><span>windows, 30 s watermark</span></div>
+          </div>
+          <ul class="tight">
+            <li>Ingests a simulated multi-city UPI transaction feed through Kafka, keyed by user_id, into PySpark Structured Streaming. Raw history lands in a Delta Lake bronze table and results are served from PostgreSQL to a live Grafana dashboard.</li>
+            <li>Detects high-value transfers, limit skimming, velocity bursts, geo-hopping and PIN brute-force using stateless checks and 1-minute windowed aggregations.</li>
+            <li>Measures rule precision and recall against injected ground-truth fraud labels. The stack runs on Docker Compose with automated tests for the generator and the rule logic.</li>
+          </ul>
+          <ul class="chips"><li>Kafka</li><li>PySpark</li><li>Delta Lake</li><li>PostgreSQL</li><li>Grafana</li><li>Docker</li></ul>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <span class="label kind">Batch ELT</span>
+              <h3>Mandi Price ELT Pipeline</h3>
+            </div>
+            <a class="gh" href="https://github.com/umeshkumawat2625-ui/Mandi-Price-ELT-pipeline-" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+          <div class="path" aria-label="Data flow">
+            <span class="n">Agmarknet prices</span><span class="a">→</span><span class="n">Python extractor</span><span class="a">→</span><span class="n">S3 / MinIO lake</span><span class="a">→</span><span class="n">Postgres raw</span><span class="a">→</span><span class="n">dbt staging + marts</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>17</b><span>dbt tests</span></div>
+            <div class="metric"><b>15%</b><span>default reject threshold</span></div>
+            <div class="metric"><b>30 day</b><span>volatility mart</span></div>
+          </div>
+          <ul class="tight">
+            <li>Airflow orchestrates daily wholesale mandi prices from Agmarknet: a Python extractor writes to an S3 data lake, then Postgres raw tables, then dbt staging and marts. Runs are idempotent and safe to backfill.</li>
+            <li>A SQL data-quality gate quarantines invalid rows with a reject reason and fails the run when rejects pass a configurable threshold, backed by 17 dbt tests.</li>
+            <li>An incremental upsert fact model feeds marts for day-over-day change, 7-day moving average, 30-day volatility and state-wise price spread.</li>
+          </ul>
+          <ul class="chips"><li>Airflow</li><li>dbt</li><li>PostgreSQL</li><li>S3 / MinIO</li><li>Python</li><li>Docker</li></ul>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <span class="label kind">Data for AI</span>
+              <h3>Financial Docs RAG Pipeline</h3>
+            </div>
+            <a class="gh" href="https://github.com/umeshkumawat2625-ui/Financial-Docs-RAG-pipeline" target="_blank" rel="noopener">View on GitHub ↗</a>
+          </div>
+          <div class="path" aria-label="Data flow">
+            <span class="n">Earnings PDFs</span><span class="a">→</span><span class="n">PyMuPDF extract</span><span class="a">→</span><span class="n">Chunk + metadata</span><span class="a">→</span><span class="n">Embeddings</span><span class="a">→</span><span class="n">pgvector</span><span class="a">→</span><span class="n">Cited Q&amp;A</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>100%</b><span>top-1 hit rate</span></div>
+            <div class="metric"><b>60</b><span>ground-truth questions</span></div>
+            <div class="metric"><b>24</b><span>PDFs in eval set</span></div>
+          </div>
+          <ul class="tight">
+            <li>Automated ingestion of quarterly results and earnings-call PDFs (Reliance, TCS, Infosys) with table-aware text extraction, chunking tagged by company and quarter, embedding and indexing for a citation-backed Q&amp;A chatbot.</li>
+            <li>sha256 deduplication, a quarantine path for corrupt or scanned PDFs, and automatic replacement of restated filings. Every decision is written to an audit table.</li>
+            <li>Retrieval was evaluated on 60 ground-truth questions over a synthetic 24-PDF dataset, using metadata filtering and hybrid keyword plus vector re-ranking.</li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>PyMuPDF</li><li>Airflow</li><li>SQLite / pgvector</li><li>Embeddings</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills</h2><span class="label">Tools I use</span></div>
+      <div class="skills">
+        <div><h3>Languages</h3><ul><li>Python</li><li>SQL</li></ul></div>
+        <div><h3>Data processing</h3><ul><li>PySpark</li><li>Databricks</li><li>Pandas</li><li>dbt</li><li>Parquet / Delta Lake</li><li>ETL / ELT design</li></ul></div>
+        <div><h3>Streaming &amp; orchestration</h3><ul><li>Apache Kafka</li><li>Spark Structured Streaming</li><li>Apache Airflow</li><li>Docker</li></ul></div>
+        <div><h3>Cloud (AWS)</h3><ul><li>S3</li><li>Glue</li><li>Lambda</li><li>Athena</li><li>QuickSight</li><li>EC2</li><li>IAM</li></ul></div>
+        <div><h3>Databases &amp; warehousing</h3><ul><li>PostgreSQL</li><li>Snowflake</li><li>MySQL</li><li>Dimensional modeling</li></ul></div>
+        <div><h3>BI &amp; tools</h3><ul><li>Power BI</li><li>Grafana</li><li>Excel</li><li>Git</li><li>GitHub</li></ul></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="sec-head"><h2>Education</h2><span class="label">Background</span></div>
+      <div class="edu">
+        <div>
+          <h3>B.Tech, Computer Science Engineering</h3>
+          <p>Mahakal Institute of Technology &amp; Management, Ujjain, MP<br>2023 to 2027 · CGPA 7.0</p>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <p>Microsoft AZ-900 · Google Data Analytics · Advanced SQL (Analyst Builder)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <span class="label">Contact</span>
+      <h2 style="margin-top:14px">Hiring for a data engineering role? Let's talk.</h2>
+      <div class="mail">
+        <code id="email">umeshkumawat2625@gmail.com</code>
+        <button class="btn" id="copy" type="button">Copy email</button>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://linkedin.com/in/umeshdaya2625" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/umeshkumawat2625-ui" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Umesh Kumawat · Data Engineer · Hyderabad, India</span>
+    <span>Built from my resume</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var email = document.getElementById('email');
+  btn.addEventListener('click', function () {
+    var text = email.textContent;
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(email);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press copy';
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body>
+</html>
