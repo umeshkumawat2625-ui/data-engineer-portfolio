@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Umesh Kumawat, Data Engineer</title>
+<meta name="description" content="Umesh Kumawat, Data Engineer in Hyderabad. Azure Databricks, Data Factory, PySpark and Delta Lake projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Umesh Kumawat, Data Engineer">
+<meta property="og:description" content="Umesh Kumawat, Data Engineer in Hyderabad. Azure Databricks, Data Factory, PySpark and Delta Lake projects.">
+<meta property="og:url" content="https://umeshkumawat2625-ui.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2312263a'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif'>UK</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#12263a;--mute:#4d6072;--line:#cbd5dd;--link:#075e9e;--b:#a5622d;--s:#71859a;--g:#b58a0a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a26;--card:#172737;--ink:#e8eff5;--mute:#a3b5c5;--line:#2d4255;--link:#72c2f5;--s:#9db0c3;--g:#e0b43a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a26;--card:#172737;--ink:#e8eff5;--mute:#a3b5c5;--line:#2d4255;--link:#72c2f5;--s:#9db0c3;--g:#e0b43a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+main,nav,footer{max-width:900px;margin:auto;padding:20px}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:20px}nav a{text-decoration:none}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 12px}
+h1{font-size:clamp(2.8rem,9vw,5.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:2rem}h3{font-size:1.35rem}
+section{padding:40px 0;border-top:1px solid var(--line)}
+header{padding:32px 0}header p{max-width:62ch;font-size:1.1rem}
+.btn{display:inline-block;margin:0 10px 10px 0;padding:10px 18px;border:2px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600}
+.btn.main{background:var(--ink);color:var(--bg)}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}
+.pipe button{font:600 1.05rem 'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--card);border:0;border-bottom:8px solid var(--c);padding:16px 6px;cursor:pointer}
+.pipe button[aria-pressed=true]{background:var(--c);color:#0b1520}
+.out{background:var(--card);padding:18px}
+pre{overflow-x:auto;margin:10px 0 0;font-size:.85rem}
+.item{margin-bottom:34px}.item p{color:var(--mute);margin:0 0 8px}
+ul{padding-left:20px;max-width:72ch}
+dl{display:grid;grid-template-columns:180px 1fr;gap:12px 20px;margin:0}dt{font-weight:600}dd{margin:0}
+@media(max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}}
+footer{border-top:1px solid var(--line);padding-bottom:48px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<main>
+<header>
+<h1>Umesh Kumawat</h1>
+<p><strong>Data Engineer in Hyderabad.</strong> I build batch and real-time pipelines on Microsoft Azure that turn raw, messy data into reliable, analytics-ready tables.</p>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="mailto:umeshkumawat2625@gmail.com">Email me</a>
+<p>Click a layer to follow one ride event through my pipeline design (sample data).</p>
+<div class="pipe">
+<button style="--c:var(--b)" aria-pressed="true">Bronze</button><button style="--c:var(--s)" aria-pressed="false">Silver</button><button style="--c:var(--g)" aria-pressed="false">Gold</button>
+</div>
+<div class="out" aria-live="polite"><strong id="t"></strong><pre id="d"></pre></div>
+</header>
+
+<section id="projects">
+<h2>Projects</h2>
+<article class="item">
+<h3>Real-time mobility telemetry lakehouse</h3>
+<p>Azure Event Hubs, Databricks, PySpark Structured Streaming, Delta Lake, ADLS Gen2</p>
+<ul>
+<li>Ingests ride and vehicle telemetry through Event Hubs into Databricks with Spark Structured Streaming.</li>
+<li>Medallion architecture: raw events in Bronze, cleaned and deduplicated records in Silver, business metrics in Gold.</li>
+<li>Windowed aggregations, watermarking and schema enforcement handle late and malformed events.</li>
+<li>Gold tables serve trip, demand and mobility insights for BI reporting.</li>
+</ul>
+<a href="https://github.com/umeshkumawat2625-ui">View on GitHub</a>
+</article>
+<article class="item">
+<h3>Orchestrated retail lakehouse and CDC pipeline</h3>
+<p>Azure Data Factory, Databricks, PySpark, Delta Lake, ADLS Gen2, Unity Catalog</p>
+<ul>
+<li>Data Factory schedules and monitors incremental ingestion into ADLS Gen2.</li>
+<li>Delta Lake MERGE applies inserts, updates and deletes; SCD Type 2 dimensions keep history.</li>
+<li>Bronze, Silver and Gold layers produce a star schema for sales and inventory analytics.</li>
+<li>Data validation, schema checks and Unity Catalog governance keep it trustworthy and secure.</li>
+</ul>
+<a href="https://github.com/umeshkumawat2625-ui">View on GitHub</a>
+</article>
+</section>
+
+<section id="experience">
+<h2>Experience</h2>
+<h3>Data Engineering Intern, Nabhovid Software Solutions</h3>
+<p>Hyderabad, June 2026 to present</p>
+<ul>
+<li>Design and maintain end-to-end ETL pipelines in Python, SQL and PySpark.</li>
+<li>Build data quality checks for cleansing, deduplication and schema validation.</li>
+<li>Reduce scan time on large tables through partitioning, Parquet and Delta Lake.</li>
+<li>Work with analysts and senior engineers to turn business requirements into reusable logic and documented data models.</li>
+</ul>
+<h2 style="margin-top:32px">Education</h2>
+<p><strong>B.Tech, Computer Science Engineering</strong>, 2023 to 2027<br>Mahakal Institute of Technology &amp; Management, Ujjain</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<dl>
+<dt>Azure</dt><dd>Databricks, Data Factory, Data Lake Storage Gen2, Event Hubs, Key Vault</dd>
+<dt>Data processing</dt><dd>PySpark, Spark SQL, Structured Streaming, Auto Loader, Delta Lake, Delta Live Tables</dd>
+<dt>Architecture</dt><dd>Lakehouse, medallion, ETL/ELT, CDC, SCD Type 2, dimensional modeling</dd>
+<dt>Languages</dt><dd>Python, SQL</dd>
+<dt>Governance and quality</dt><dd>Unity Catalog, data validation, schema enforcement</dd>
+<dt>Tools</dt><dd>Git, GitHub, Databricks Workflows</dd>
+</dl>
+</section>
+</main>
+<footer id="contact">
+<h2>Contact</h2>
+<p><a href="mailto:umeshkumawat2625@gmail.com">umeshkumawat2625@gmail.com</a><br><a href="tel:+917489710234">+91 74897 10234</a><br><a href="https://linkedin.com/in/umeshdaya2625">linkedin.com/in/umeshdaya2625</a><br><a href="https://github.com/umeshkumawat2625-ui">github.com/umeshkumawat2625-ui</a></p>
+</footer>
+<script>
+const L=[
+["Bronze: the event is stored exactly as it arrived",'{"ride_id":"R101","fare":"240","city":" hyderabad "}\n{"ride_id":"R101","fare":"240","city":" hyderabad "}   ← duplicate'],
+["Silver: typed, trimmed and deduplicated",'{"ride_id":"R101","fare":240,"city":"Hyderabad"}'],
+["Gold: aggregated into a business metric",'city        trips   revenue\nHyderabad       1       240']];
+const B=document.querySelectorAll('.pipe button');
+function show(i){B.forEach((b,j)=>b.setAttribute('aria-pressed',i==j));t.textContent=L[i][0];d.textContent=L[i][1]}
+B.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+</script>
+</body>
+</html>
